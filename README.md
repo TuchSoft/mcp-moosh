@@ -5,10 +5,10 @@ Expose the full [moosh](https://github.com/tmuras/moosh) Moodle CLI as Model Con
 The repository contains:
 
 - `server.py` — a single-file Python FastMCP server.
-- `bridge.php` — a single-file REST bridge installed on each Moodle server.
+- `mcpbridge.php` — a single-file REST bridge installed on each Moodle server.
 - `requirements.txt` — Python runtime and test dependencies.
 - `tests/test_server.py` — Python unit tests.
-- `tests/test_bridge.php` — PHP unit tests for the bridge.
+- `tests/test_mcpbridge.php` — PHP unit tests for the bridge.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ server.py
    |
    | HTTPS + X-Moosh-Key
    v
-bridge.php on Moodle
+mcpbridge.php on Moodle
    |
    +-- Moodle bootstrap
    +-- moosh discovery / schema
@@ -56,10 +56,10 @@ python -m pip install -r requirements.txt
 
 ## Install the bridge
 
-Copy `bridge.php` into the Moodle installation, for example:
+Copy `mcpbridge.php` into the Moodle installation, for example:
 
 ```text
-/var/www/moodle/bridge.php
+/var/www/moodle/mcpbridge.php
 ```
 
 Configure the web server/PHP-FPM environment:
@@ -120,13 +120,13 @@ export MOOSH_MCP_SITES='[
   {
     "id": "prod",
     "name": "Production",
-    "url": "https://moodle.example.com/bridge.php",
+    "url": "https://moodle.example.com/mcpbridge.php",
     "api_secret": "secret-for-prod"
   },
   {
     "id": "staging",
     "name": "Staging",
-    "url": "https://staging.example.com/bridge.php",
+    "url": "https://staging.example.com/mcpbridge.php",
     "api_secret": "secret-for-staging"
   }
 ]'
@@ -168,7 +168,7 @@ Example MCP client configuration shape:
       "command": "/absolute/path/to/.venv/bin/python",
       "args": ["/absolute/path/to/server.py"],
       "env": {
-        "MOOSH_MCP_SITES": "[{\"id\":\"prod\",\"name\":\"Production\",\"url\":\"https://moodle.example.com/bridge.php\",\"api_secret\":\"...\"}]"
+        "MOOSH_MCP_SITES": "[{\"id\":\"prod\",\"name\":\"Production\",\"url\":\"https://moodle.example.com/mcpbridge.php\",\"api_secret\":\"...\"}]"
       }
     }
   }
@@ -194,14 +194,14 @@ pytest -q tests/test_server.py
 Run the PHP tests:
 
 ```bash
-php tests/test_bridge.php
+php tests/test_mcpbridge.php
 ```
 
 Run both:
 
 ```bash
 pytest -q tests/test_server.py
-php tests/test_bridge.php
+php tests/test_mcpbridge.php
 ```
 
 The tests are intentionally offline. They exercise schema normalization, filtering, dynamic signature construction, PHP bridge helper behavior, secret validation, install validation, and process execution without connecting to a real Moodle server.
@@ -225,7 +225,7 @@ Check the bridge:
 
 ```bash
 curl -sS -X POST \
-  'https://moodle.example.com/bridge.php' \
+  'https://moodle.example.com/mcpbridge.php' \
   -H 'Content-Type: application/json' \
   -H 'X-Moosh-Key: YOUR_SECRET' \
   -d '{"mode":"status"}'
@@ -240,12 +240,19 @@ A minimal repository is:
 ```text
 moosh-mcp/
 ├── server.py
-├── bridge.php
+├── mcpbridge.php
 ├── requirements.txt
 ├── README.md
 └── tests/
     ├── test_server.py
-    └── test_bridge.php
+    └── test_mcpbridge.php
 ```
 
 Before publishing, run both test commands and review the API secret handling for your deployment environment.
+
+
+## License
+
+GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
+
+Copyright 2026 TuchSoft OÜ. `mcpbridge.php` runs inside Moodle and links against Moodle core, so the whole repository is GPL-3.0.

@@ -4,7 +4,7 @@ declare(strict_types=1);
 putenv('MOOSH_BRIDGE_LIBRARY_MODE=1');
 putenv('MOOSH_BRIDGE_ENABLE_INSTALL=0');
 putenv('MOOSH_INSTALL_DIR=/tmp/moosh-test-install');
-require dirname(__DIR__) . '/bridge.php';
+require dirname(__DIR__) . '/mcpbridge.php';
 
 function assert_true(bool $condition, string $message): void {
     if (!$condition) {

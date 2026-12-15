@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 const BRIDGE_VERSION = '1.1.0';
 const MOOSH_REPO_DEFAULT = 'https://github.com/tmuras/moosh.git';
+const HARDCODED_SECRET = false;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -540,7 +541,7 @@ function execute_moosh(string $mooshDir, string $moodleRoot, array $request): ar
         if (!$status['running']) break;
         if ((microtime(true) - $started) > $timeout) {
             proc_terminate($proc, 9);
-            $stderr .= "\\nBridge timeout exceeded ({$timeout}s).\\n";
+            $stderr .= "\nBridge timeout exceeded ({$timeout}s).\n";
             break;
         }
         usleep(50000);
@@ -563,7 +564,7 @@ function execute_moosh(string $mooshDir, string $moodleRoot, array $request): ar
 }
 
 if (getenv('MOOSH_BRIDGE_LIBRARY_MODE') !== '1') {
-    $secret = env_required('MOOSH_BRIDGE_API_SECRET');
+    $secret = HARDCODED_SECRET ?? env_required('MOOSH_BRIDGE_API_SECRET');
     constant_time_secret_check($secret);
     $request = json_input();
     $root = moodle_root();

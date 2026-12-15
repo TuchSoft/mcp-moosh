@@ -34,7 +34,7 @@ class DummyTool:
 def server_module(monkeypatch):
     monkeypatch.setenv(
         "MOOSH_MCP_SITES",
-        '[{"id":"prod","name":"Production","url":"https://example.test/bridge.php","api_secret":"secret"}]',
+        '[{"id":"prod","name":"Production","url":"https://example.test/mcpbridge.php","api_secret":"secret"}]',
     )
     monkeypatch.setenv("MOOSH_MCP_SKIP_DISCOVERY", "1")
 

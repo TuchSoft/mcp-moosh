@@ -3,8 +3,8 @@
 
 Configuration is supplied with MOOSH_MCP_SITES as JSON:
 [
-  {"id": "prod", "name": "Production", "url": "https://moodle.example/bridge.php", "api_secret": "..."},
-  {"id": "stage", "name": "Staging", "url": "https://stage.example/bridge.php", "api_secret": "..."}
+  {"id": "prod", "name": "Production", "url": "https://moodle.example/mcpbridge.php", "api_secret": "..."},
+  {"id": "stage", "name": "Staging", "url": "https://stage.example/mcpbridge.php", "api_secret": "..."}
 ]
 
 Filtering can be configured with:
@@ -24,7 +24,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
-from typing import Any, Optional, get_type_hints
+from typing import Any, Optional
 
 import httpx
 from fastmcp import FastMCP
